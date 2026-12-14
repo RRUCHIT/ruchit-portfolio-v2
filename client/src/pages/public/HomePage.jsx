@@ -75,8 +75,8 @@ export default function HomePage() {
   }
 
   const hero3DSlot = canRender3D ? (
-    <Suspense fallback={<div className="aspect-square max-w-md mx-auto rounded-2xl glass-card animate-pulse" />}>
-      <HeroScene primaryColor={accent.primary} secondaryColor={accent.secondary} />
+    <Suspense fallback={<div className="hero-scene relative aspect-square max-w-md mx-auto animate-pulse" />}>
+      <HeroScene primaryColor={accent.primary} secondaryColor={accent.secondary} name={data.profile?.name} />
     </Suspense>
   ) : null;
 

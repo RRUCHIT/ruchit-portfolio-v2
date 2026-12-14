@@ -40,3 +40,137 @@ h1, h2, h3, h4 {
   border: 1px solid var(--color-border);
   box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
 }
+
+.hero-scene {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 52% 48%, color-mix(in srgb, var(--color-primary) 13%, transparent), transparent 48%),
+    radial-gradient(ellipse at 78% 24%, color-mix(in srgb, var(--color-secondary) 12%, transparent), transparent 34%);
+}
+
+.hero-scene-fallback-device {
+  position: absolute;
+  top: 24%;
+  left: 10%;
+  width: 80%;
+  filter: drop-shadow(0 26px 26px rgba(15, 23, 42, 0.18));
+}
+
+.hero-scene-fallback-screen {
+  overflow: hidden;
+  aspect-ratio: 1.55;
+  border-radius: 1rem;
+  background: #0b1220;
+  color: #cbd5e1;
+}
+
+.hero-scene-fallback-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2rem;
+  padding: 0 0.85rem;
+  background: #172338;
+  color: #94a3b8;
+  font: 600 0.62rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.hero-scene-fallback-titlebar span:first-child {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.hero-scene-fallback-titlebar i {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: #f87171;
+}
+
+.hero-scene-fallback-titlebar i:nth-child(2) {
+  background: #fbbf24;
+}
+
+.hero-scene-fallback-titlebar i:nth-child(3) {
+  background: #34d399;
+}
+
+.hero-scene-fallback-code {
+  padding: 1.15rem 1rem;
+  color: #7dd3fc;
+  font: 500 clamp(0.55rem, 1.2vw, 0.75rem)/1.9 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.hero-scene-fallback-code p {
+  margin: 0;
+}
+
+.hero-scene-fallback-code strong {
+  color: #86efac;
+  font-weight: 500;
+}
+
+.hero-scene-fallback-code .hero-code-purple {
+  color: #c4b5fd;
+}
+
+.hero-scene-fallback-code .hero-code-indent {
+  padding-left: 1rem;
+}
+
+.hero-scene-fallback-base {
+  width: 112%;
+  height: 1.15rem;
+  margin-left: -6%;
+  background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.hero-scene-name {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-scene-tag {
+  position: absolute;
+  z-index: 1;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(8px);
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hero-scene-tag-react {
+  top: 10%;
+  left: 7%;
+}
+
+.hero-scene-tag-node {
+  top: 17%;
+  right: 4%;
+}
+
+.hero-scene-tag-mongo {
+  bottom: 19%;
+  left: 4%;
+}
+
+.hero-scene-tag-security {
+  right: 3%;
+  bottom: 23%;
+}

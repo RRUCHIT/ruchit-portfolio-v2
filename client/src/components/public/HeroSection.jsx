@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, ChevronDown, Download, Github, Globe, Linkedin } from 'lucide-react';
+import HeroSceneDetails from './HeroSceneDetails';
 
 export default function HeroSection({ profile, resumes = [], hero3DSlot }) {
   const roles = profile?.typingRoles?.length ? profile.typingRoles : [profile?.roleTitle || 'Full-Stack Developer'];
@@ -80,10 +81,24 @@ export default function HeroSection({ profile, resumes = [], hero3DSlot }) {
         </div>
         <div className="lg:col-span-5">
           {hero3DSlot || (
-            <div className="glass-card rounded-2xl p-8 aspect-square max-w-md mx-auto flex flex-col items-center justify-center text-center">
-              <div className="w-36 h-36 rounded-3xl bg-gradient-to-br from-primary to-secondary opacity-90 rotate-12 shadow-xl flex items-center justify-center text-white font-heading text-4xl font-bold">RS</div>
-              <p className="mt-6 text-sm font-medium text-text">{profile?.roleTitle}</p>
-              <p className="text-xs text-muted mt-1">{profile?.location}</p>
+            <div className="hero-scene hero-scene-fallback relative w-full aspect-square max-w-md mx-auto">
+              <div className="hero-scene-fallback-device" aria-hidden="true">
+                <div className="hero-scene-fallback-screen">
+                  <div className="hero-scene-fallback-titlebar">
+                    <span><i /><i /><i /></span>
+                    <span>ruchit / portfolio</span>
+                  </div>
+                  <div className="hero-scene-fallback-code">
+                    <p><span className="hero-code-purple">const</span> developer = {'{'}</p>
+                    <p className="hero-code-indent">name: <strong>{profile?.name || 'Ruchit Solanki'}</strong>,</p>
+                    <p className="hero-code-indent">role: <strong>M.Sc. IT + MERN</strong>,</p>
+                    <p className="hero-code-indent">focus: <strong>Electron, ML, and security</strong></p>
+                    <p>{'}'}</p>
+                  </div>
+                </div>
+                <div className="hero-scene-fallback-base" />
+              </div>
+              <HeroSceneDetails name={profile?.name} />
             </div>
           )}
         </div>
