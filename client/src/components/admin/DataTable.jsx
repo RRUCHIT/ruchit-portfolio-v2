@@ -64,7 +64,7 @@ export default function DataTable({
                         </button>
                       )}
                       {onEdit && (
-                        <button type="button" onClick={() => onEdit(item)} className="p-1.5 rounded-lg hover:bg-blue-50 text-primary">
+                        <button type="button" onClick={() => onEdit(item)} className="p-1.5 rounded-lg hover:bg-primary/5 text-primary">
                           <Pencil className="w-4 h-4" />
                         </button>
                       )}

@@ -46,10 +46,10 @@ export default function AdminMessages() {
         {messages.length === 0 ? <div className="bg-surface border border-border rounded-2xl p-10 text-center text-muted">No messages match your filter.</div> : messages.map((m) => (
           <div key={m._id} className={`bg-surface border rounded-2xl p-5 shadow-soft ${m.isRead ? 'border-border' : 'border-primary/40 ring-1 ring-primary/10'}`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div><p className="font-semibold text-base flex items-center gap-2">{m.name}{!m.isRead && <span className="text-[11px] px-2 py-0.5 rounded-full bg-blue-50 text-primary">New</span>}</p><p className="text-xs text-muted">{m.email} · {new Date(m.createdAt).toLocaleString()}</p></div>
+              <div><p className="font-semibold text-base flex items-center gap-2">{m.name}{!m.isRead && <span className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">New</span>}</p><p className="text-xs text-muted">{m.email} · {new Date(m.createdAt).toLocaleString()}</p></div>
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => toggleRead(m._id)} className="px-3 py-1.5 rounded-xl border border-border text-xs font-medium hover:bg-slate-50 inline-flex items-center gap-1"><CheckCircle className="w-3.5 h-3.5" />{m.isRead ? 'Mark Unread' : 'Mark Read'}</button>
-                <button type="button" onClick={() => setReplyModal(m)} className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-medium hover:bg-blue-700 inline-flex items-center gap-1"><Reply className="w-3.5 h-3.5" /> Reply</button>
+                <button type="button" onClick={() => setReplyModal(m)} className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-medium hover:brightness-95 inline-flex items-center gap-1"><Reply className="w-3.5 h-3.5" /> Reply</button>
                 <button type="button" onClick={() => remove(m._id)} className="p-1.5 rounded-xl border border-border hover:bg-red-50 text-error"><Trash2 className="w-4 h-4" /></button>
               </div>
             </div>

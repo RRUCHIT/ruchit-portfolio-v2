@@ -7,7 +7,7 @@ export const resourceConfigs = {
       { name: 'group', label: 'Group', type: 'select', defaultValue: 'Frontend', options: ['Languages', 'Frontend', 'Backend', 'Databases', 'Tools', 'Core Concepts'] },
       { name: 'level', label: 'Proficiency (0-100)', type: 'number', min: 0, max: 100, defaultValue: 80 },
       { name: 'iconKey', label: 'Icon Key', defaultValue: 'code' },
-      { name: 'color', label: 'Accent Hex Color', type: 'color', defaultValue: '#2563EB' },
+      { name: 'color', label: 'Accent Hex Color', type: 'color', defaultValue: '#285D82' },
     ],
   },
   education: {

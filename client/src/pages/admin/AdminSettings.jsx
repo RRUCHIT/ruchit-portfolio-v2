@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import api from '../../lib/api';
-import { ACCENT_PRESETS, useTheme } from '../../context/ThemeContext';
+import { ACCENT_PRESETS, getAccentTheme, normalizeAccentSettings, useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import ImageUploadButton from '../../components/admin/ImageUploadButton';
 
@@ -11,15 +11,16 @@ export default function AdminSettings() {
   const [settings, setSettings] = useState(null);
   const [security, setSecurity] = useState({ currentPassword: '', newPassword: '', twoFactorEnabled: false });
 
-  useEffect(() => { api.get('/admin/settings').then((res) => setSettings(res.data.settings)); }, []);
+  useEffect(() => { api.get('/admin/settings').then((res) => setSettings(normalizeAccentSettings(res.data.settings))); }, []);
   useEffect(() => { if (admin) setSecurity((prev) => ({ ...prev, twoFactorEnabled: admin.twoFactorEnabled })); }, [admin]);
 
   const saveSettings = async (e) => {
     e.preventDefault();
     try {
       const { data } = await api.put('/admin/settings', settings);
-      setSettings(data.settings);
-      setAccent({ primary: data.settings.primaryColor, secondary: data.settings.secondaryColor });
+      const normalized = normalizeAccentSettings(data.settings);
+      setSettings(normalized);
+      setAccent(getAccentTheme(normalized));
       toast.success('Site settings saved');
     } catch (err) { toast.error(err.message); }
   };
@@ -72,7 +73,7 @@ export default function AdminSettings() {
           <input type="password" placeholder="Current Password (only if changing)" value={security.currentPassword} onChange={(e) => setSecurity({ ...security, currentPassword: e.target.value })} className="px-3 py-2 rounded-xl border border-border bg-bg text-sm" />
           <input type="password" placeholder="New Password (min 8 chars)" value={security.newPassword} onChange={(e) => setSecurity({ ...security, newPassword: e.target.value })} className="px-3 py-2 rounded-xl border border-border bg-bg text-sm" />
         </div>
-        <button type="submit" className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium">Update Security</button>
+        <button type="submit" className="px-5 py-2.5 rounded-xl bg-text text-bg text-sm font-medium">Update Security</button>
       </form>
     </div>
   );

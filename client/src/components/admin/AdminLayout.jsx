@@ -62,7 +62,7 @@ export default function AdminLayout() {
           ))}
         </nav>
         <div className="p-3 border-t border-border space-y-1.5">
-          <a href="/" target="_blank" rel="noreferrer" className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-primary hover:bg-blue-50">
+          <a href="/" target="_blank" rel="noreferrer" className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-primary hover:bg-primary/5">
             <span>View Live Portfolio</span><ExternalLink className="w-4 h-4" />
           </a>
           <button type="button" onClick={handleLogout} className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-error hover:bg-red-50">
@@ -74,7 +74,7 @@ export default function AdminLayout() {
         <header className="h-16 bg-surface border-b border-border px-4 lg:px-8 flex items-center justify-between sticky top-0 z-20">
           <button type="button" onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 rounded-xl border border-border hover:bg-slate-50"><Menu className="w-5 h-5" /></button>
           <span className="text-sm font-medium text-muted hidden lg:inline">Portfolio Content Management System</span>
-          <span className="text-xs px-2.5 py-1 rounded-full bg-blue-50 text-primary font-medium">Light Theme Default</span>
+          <span className="text-xs px-2.5 py-1 rounded-full bg-primary/10 text-primary font-medium">Light Theme Default</span>
         </header>
         <main className="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto"><Outlet /></main>
       </div>

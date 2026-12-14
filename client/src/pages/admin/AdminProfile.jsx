@@ -39,11 +39,11 @@ export default function AdminProfile() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-w-4xl">
       <div className="flex items-center justify-between">
         <div><h1 className="text-2xl font-bold">Profile &amp; About</h1><p className="text-sm text-muted">Edit your hero intro, bio, photo, and social links.</p></div>
-        <button type="submit" className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-blue-700">Save Changes</button>
+        <button type="submit" className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:brightness-95">Save Changes</button>
       </div>
       <div className="bg-surface border border-border rounded-2xl p-6 shadow-soft space-y-5">
         <div className="flex items-center gap-5">
-          {photoUrl ? <img src={photoUrl} alt="Profile" className="w-20 h-20 rounded-2xl object-cover border border-border" /> : <div className="w-20 h-20 rounded-2xl bg-blue-50 text-primary flex items-center justify-center font-bold text-xl">RS</div>}
+          {photoUrl ? <img src={photoUrl} alt="Profile" className="w-20 h-20 rounded-2xl object-cover border border-border" /> : <div className="w-20 h-20 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-bold text-xl">RS</div>}
           <div className="space-y-2">
             <ImageUploadButton label="Upload Profile Photo" onUploaded={(asset) => { setValue('photoUrl', asset.url); setValue('photoPublicId', asset.publicId); }} />
             <p className="text-xs text-muted">Recommended: square portrait (JPG/PNG/WEBP)</p>

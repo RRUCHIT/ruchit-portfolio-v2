@@ -3,42 +3,52 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-primary: #2563eb;
-  --color-secondary: #38bdf8;
-  --color-success: #16a34a;
-  --color-warning: #f59e0b;
-  --color-error: #dc2626;
+  color-scheme: light;
+  --color-bg: #f5f3ee;
+  --color-surface: #fffefa;
+  --color-text: #202a34;
+  --color-muted: #606e78;
+  --color-border: #e2ddd3;
+  --color-primary: #285d82;
+  --color-secondary: #a85f2d;
+  --color-success: #327653;
+  --color-warning: #9c671e;
+  --color-error: #b74642;
 }
 
 .dark {
-  --color-bg: #0b1220;
-  --color-surface: #111a2e;
-  --color-text: #e5e7eb;
-  --color-muted: #94a3b8;
-  --color-border: #1e293b;
+  color-scheme: dark;
+  --color-bg: #14191f;
+  --color-surface: #1d242b;
+  --color-text: #f3f0e8;
+  --color-muted: #b0b6b7;
+  --color-border: #343b3e;
 }
 
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'DM Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: 'Manrope', 'DM Sans', system-ui, sans-serif;
 }
 
 .glass-card {
-  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 28px -20px rgba(32, 42, 52, 0.36);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
 }
 
 .hero-scene {

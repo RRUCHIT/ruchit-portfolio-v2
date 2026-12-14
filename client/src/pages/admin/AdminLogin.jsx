@@ -50,7 +50,7 @@ export default function AdminLogin() {
     <div className="min-h-screen bg-bg flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-surface border border-border rounded-2xl shadow-soft p-8">
         <div className="mb-6">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-blue-50 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
             <ShieldCheck className="w-3.5 h-3.5" /> Protected CMS
           </span>
           <h1 className="text-2xl font-bold mt-3 text-text">Admin Sign In</h1>
@@ -74,7 +74,7 @@ export default function AdminLogin() {
               </div>
               {errors.password && <p className="text-xs text-error mt-1">{errors.password.message}</p>}
             </div>
-            <button type="submit" disabled={submitting} className="w-full py-2.5 rounded-xl bg-primary text-white font-medium text-sm hover:bg-blue-700 disabled:opacity-50">
+            <button type="submit" disabled={submitting} className="w-full py-2.5 rounded-xl bg-primary text-white font-medium text-sm hover:brightness-95 disabled:opacity-50">
               {submitting ? 'Signing in...' : 'Sign In'}
             </button>
           </form>

@@ -14,7 +14,7 @@ npm run seed
 npm run dev
 ```
 
-To add any missing legacy projects and certificates and update project cover images without clearing existing data, run this from `server/`:
+To add missing legacy projects and certificates, and update project cover images and verified GitHub links without clearing other data, run this from `server/`:
 ```bash
 npm run sync-legacy-portfolio
 ```

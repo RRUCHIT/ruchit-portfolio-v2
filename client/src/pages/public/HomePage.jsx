@@ -82,7 +82,7 @@ export default function HomePage() {
 
   const skills3DSlot = canRender3D ? (
     <Suspense fallback={<div className="h-80 rounded-2xl glass-card animate-pulse" />}>
-      <SkillsOrbit skills={data.skills} />
+      <SkillsOrbit skills={data.skills} primaryColor={accent.primary} secondaryColor={accent.secondary} />
     </Suspense>
   ) : null;
 

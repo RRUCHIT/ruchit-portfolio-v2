@@ -22,7 +22,7 @@ export default function ProjectsSection({ projects = [], tiltEnabled = true }) {
           {visibleProjects.map((project) => (
             <TiltCard key={project._id} enabled={tiltEnabled} className="h-full">
               <article className="glass-card rounded-2xl overflow-hidden flex flex-col h-full">
-                <div className="h-44 bg-gradient-to-br from-primary/15 to-secondary/20 relative overflow-hidden">
+                <div className="h-44 bg-primary/10 relative overflow-hidden">
                   {project.images?.[0]?.url ? <img src={project.images[0].url} alt={project.title} loading="lazy" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center p-6 text-center"><span className="font-heading font-bold text-lg text-primary/80">{project.title}</span></div>}
                   {project.featured && <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface/90 text-warning border border-border"><Star className="w-3 h-3 fill-warning" /> Featured</span>}
                 </div>
@@ -33,9 +33,9 @@ export default function ProjectsSection({ projects = [], tiltEnabled = true }) {
                   <div className="flex flex-wrap gap-1.5 mt-4">{(project.techStack || []).slice(0, 5).map((tech) => <span key={tech} className="text-[11px] px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-medium">{tech}</span>)}</div>
                   <div className="flex items-center justify-between pt-4 mt-4 border-t border-border">
                     <button type="button" onClick={() => setSelectedProject(project)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"><Info className="w-3.5 h-3.5" /> Case Study</button>
-                    <div className="flex items-center gap-2">
-                      {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} GitHub`} className="p-1.5 rounded-lg border border-border hover:text-primary"><Github className="w-4 h-4" /></a>}
-                      {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} Live Demo`} className="p-1.5 rounded-lg border border-border hover:text-primary"><ExternalLink className="w-4 h-4" /></a>}
+                    <div className="flex flex-wrap items-center justify-end gap-1.5">
+                      {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} GitHub`} className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-border text-[11px] font-semibold text-muted hover:text-primary"><Github className="w-3.5 h-3.5" /> GitHub</a>}
+                      {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} Live Demo`} className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-border text-[11px] font-semibold text-muted hover:text-primary">Live Demo <ExternalLink className="w-3.5 h-3.5" /></a>}
                     </div>
                   </div>
                 </div>

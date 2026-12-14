@@ -38,7 +38,7 @@ export default function HeroSection({ profile, resumes = [], hero3DSlot }) {
           )}
           <div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text leading-tight">
-              Hi, I&apos;m <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">{profile?.name || 'Ruchit Solanki'}</span>
+              Hi, I&apos;m <span className="text-primary">{profile?.name || 'Ruchit Solanki'}</span>
             </h1>
             <p className="mt-3 text-xl sm:text-2xl font-heading font-semibold text-text/90 min-h-[2rem]">
               {displayed}<span className="inline-block w-0.5 h-6 bg-primary ml-1 align-middle animate-pulse" />
@@ -46,7 +46,7 @@ export default function HeroSection({ profile, resumes = [], hero3DSlot }) {
           </div>
           <p className="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">{profile?.shortPitch}</p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#projects" className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-secondary text-white font-medium text-sm shadow-soft hover:opacity-95">
+            <a href="#projects" className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary text-white font-medium text-sm shadow-soft hover:opacity-90">
               View Projects <ArrowDownRight className="w-4 h-4" />
             </a>
             {primaryResume && (

@@ -67,14 +67,14 @@ export default function AdminProjects() {
   const columns = [
     { key: 'title', label: 'Project', render: (item) => <div><p className="font-semibold flex items-center gap-1.5">{item.title}{item.featured && <Star className="w-3.5 h-3.5 text-warning fill-warning" />}</p><p className="text-xs text-muted">{item.period}</p></div> },
     { key: 'category', label: 'Category' },
-    { key: 'status', label: 'Status', render: (item) => <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${item.status === 'published' ? 'bg-green-50 text-success' : 'bg-amber-50 text-warning'}`}>{item.status}</span> },
+    { key: 'status', label: 'Status', render: (item) => <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${item.status === 'published' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'}`}>{item.status}</span> },
   ];
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div><h1 className="text-2xl font-bold">Projects</h1><p className="text-sm text-muted">Manage case studies, screenshots, and featured order.</p></div>
-        <button type="button" onClick={openCreate} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-blue-700"><Plus className="w-4 h-4" /> Add Project</button>
+        <button type="button" onClick={openCreate} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:brightness-95"><Plus className="w-4 h-4" /> Add Project</button>
       </div>
       <DataTable items={items} columns={columns} search={search} onSearchChange={(val) => { setSearch(val); setPage(1); }} page={page} totalPages={totalPages} onPageChange={setPage} onEdit={openEdit} onDelete={handleDelete} onToggleVisibility={handleToggleVisibility} onReorder={handleReorder} />
       {modalOpen && (
@@ -109,7 +109,7 @@ export default function AdminProjects() {
                   <label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /> Featured</label>
                   <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="px-3 py-1.5 rounded-xl border border-border bg-bg text-sm"><option value="published">Published</option><option value="draft">Draft</option></select>
                 </div>
-                <button type="submit" className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-blue-700">Save Project</button>
+                <button type="submit" className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:brightness-95">Save Project</button>
               </div>
             </form>
           </div>

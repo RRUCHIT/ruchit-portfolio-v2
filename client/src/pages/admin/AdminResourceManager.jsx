@@ -66,7 +66,7 @@ export default function AdminResourceManager({ config }) {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div><h1 className="text-2xl font-bold">{config.title}</h1><p className="text-sm text-muted">{config.subtitle}</p></div>
-        <button type="button" onClick={openCreate} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-blue-700"><Plus className="w-4 h-4" /> Add {config.singular}</button>
+        <button type="button" onClick={openCreate} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:brightness-95"><Plus className="w-4 h-4" /> Add {config.singular}</button>
       </div>
       <DataTable items={items} columns={config.columns} search={search} onSearchChange={(val) => { setSearch(val); setPage(1); }} page={page} totalPages={totalPages} onPageChange={setPage} onEdit={openEdit} onDelete={handleDelete} onToggleVisibility={handleToggleVisibility} onReorder={handleReorder} />
       {modalOpen && (
@@ -95,7 +95,7 @@ export default function AdminResourceManager({ config }) {
                   )}
                 </div>
               ))}
-              <div className="pt-4 border-t border-border flex justify-end"><button type="submit" className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-blue-700">Save {config.singular}</button></div>
+              <div className="pt-4 border-t border-border flex justify-end"><button type="submit" className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:brightness-95">Save {config.singular}</button></div>
             </form>
           </div>
         </div>

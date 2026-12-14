@@ -4,8 +4,10 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import { Eye, FileText, FolderKanban, Mail, Plus, Sparkles } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../lib/api';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function AdminDashboard() {
+  const { accent } = useTheme();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -17,10 +19,10 @@ export default function AdminDashboard() {
 
   const stats = data?.stats || {};
   const cards = [
-    { label: 'Total Projects', value: stats.totalProjects ?? 0, icon: FolderKanban, color: 'text-primary bg-blue-50' },
-    { label: 'Total Skills', value: stats.totalSkills ?? 0, icon: Sparkles, color: 'text-sky-600 bg-sky-50' },
-    { label: 'Unread Messages', value: stats.unreadMessages ?? 0, icon: Mail, color: 'text-amber-600 bg-amber-50' },
-    { label: 'Total Page Views', value: stats.totalViews ?? 0, icon: Eye, color: 'text-emerald-600 bg-emerald-50' },
+    { label: 'Total Projects', value: stats.totalProjects ?? 0, icon: FolderKanban, color: 'text-primary bg-primary/10' },
+    { label: 'Total Skills', value: stats.totalSkills ?? 0, icon: Sparkles, color: 'text-secondary bg-secondary/10' },
+    { label: 'Unread Messages', value: stats.unreadMessages ?? 0, icon: Mail, color: 'text-warning bg-warning/10' },
+    { label: 'Total Page Views', value: stats.totalViews ?? 0, icon: Eye, color: 'text-success bg-success/10' },
   ];
 
   return (
@@ -28,8 +30,8 @@ export default function AdminDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div><h1 className="text-2xl font-bold">Dashboard Overview</h1><p className="text-sm text-muted">Monitor site traffic, messages, and portfolio content.</p></div>
         <div className="flex flex-wrap gap-2">
-          <Link to="/admin/projects" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-sm font-medium hover:bg-blue-700"><Plus className="w-4 h-4" /> New Project</Link>
-          <Link to="/admin/resumes" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-surface text-sm font-medium hover:bg-slate-50"><FileText className="w-4 h-4" /> Manage Resumes</Link>
+          <Link to="/admin/projects" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-sm font-medium hover:opacity-90"><Plus className="w-4 h-4" /> New Project</Link>
+          <Link to="/admin/resumes" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-surface text-sm font-medium hover:bg-bg"><FileText className="w-4 h-4" /> Manage Resumes</Link>
         </div>
       </div>
 
@@ -49,10 +51,10 @@ export default function AdminDashboard() {
             {data?.chartData?.length ? (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={data.chartData}>
-                  <defs><linearGradient id="visitGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#2563EB" stopOpacity={0.25} /><stop offset="95%" stopColor="#2563EB" stopOpacity={0} /></linearGradient></defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                  <XAxis dataKey="date" tick={{ fontSize: 12 }} /><YAxis allowDecimals={false} tick={{ fontSize: 12 }} /><Tooltip />
-                  <Area type="monotone" dataKey="views" stroke="#2563EB" strokeWidth={2} fill="url(#visitGrad)" />
+                  <defs><linearGradient id="visitGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor={accent.primary} stopOpacity={0.25} /><stop offset="95%" stopColor={accent.primary} stopOpacity={0} /></linearGradient></defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+                  <XAxis dataKey="date" tick={{ fontSize: 12, fill: 'var(--color-muted)' }} /><YAxis allowDecimals={false} tick={{ fontSize: 12, fill: 'var(--color-muted)' }} /><Tooltip contentStyle={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px' }} />
+                  <Area type="monotone" dataKey="views" stroke={accent.primary} strokeWidth={2} fill="url(#visitGrad)" />
                 </AreaChart>
               </ResponsiveContainer>
             ) : <div className="h-full flex items-center justify-center text-sm text-muted">No page views recorded yet.</div>}

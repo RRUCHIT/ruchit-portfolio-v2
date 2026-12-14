@@ -34,10 +34,10 @@ export default function Navbar({ name = 'Ruchit Solanki' }) {
 
   return (
     <header className="sticky top-0 z-40 glass-card border-x-0 border-t-0">
-      <div className="h-0.5 bg-gradient-to-r from-primary to-secondary transition-all duration-150" style={{ width: `${scrollPct}%` }} />
+      <div className="h-0.5 bg-primary transition-all duration-150" style={{ width: `${scrollPct}%` }} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <button type="button" onClick={() => scrollTo('hero')} className="font-heading font-bold text-lg tracking-tight text-text flex items-center gap-2">
-          <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-secondary text-white text-sm flex items-center justify-center">RS</span>
+          <span className="w-8 h-8 rounded-xl bg-primary text-white text-sm flex items-center justify-center">RS</span>
           <span>{name}</span>
         </button>
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">

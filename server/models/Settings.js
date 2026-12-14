@@ -2,9 +2,9 @@ import mongoose from 'mongoose';
 
 const settingsSchema = new mongoose.Schema(
   {
-    accentPreset: { type: String, enum: ['royal-blue', 'indigo', 'emerald', 'violet', 'slate'], default: 'royal-blue' },
-    primaryColor: { type: String, default: '#2563EB' },
-    secondaryColor: { type: String, default: '#38BDF8' },
+    accentPreset: { type: String, enum: ['editorial', 'royal-blue', 'indigo', 'emerald', 'violet', 'slate'], default: 'editorial' },
+    primaryColor: { type: String, default: '#285D82' },
+    secondaryColor: { type: String, default: '#A85F2D' },
     defaultDarkMode: { type: Boolean, default: false },
     enable3D: { type: Boolean, default: true },
     enableCustomCursor: { type: Boolean, default: true },

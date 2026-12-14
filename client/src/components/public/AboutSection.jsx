@@ -13,7 +13,7 @@ export default function AboutSection({ profile, education = [] }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-              {profile?.photoUrl ? <img src={profile.photoUrl} alt={profile.name} className="w-20 h-20 rounded-2xl object-cover border border-border" /> : <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-secondary text-white font-heading font-bold text-2xl flex items-center justify-center shrink-0">RS</div>}
+              {profile?.photoUrl ? <img src={profile.photoUrl} alt={profile.name} className="w-20 h-20 rounded-2xl object-cover border border-border" /> : <div className="w-20 h-20 rounded-2xl bg-primary text-white font-heading font-bold text-2xl flex items-center justify-center shrink-0">RS</div>}
               <div>
                 <h3 className="text-xl font-bold">{profile?.name}</h3>
                 <p className="text-sm text-primary font-medium">{profile?.roleTitle}</p>

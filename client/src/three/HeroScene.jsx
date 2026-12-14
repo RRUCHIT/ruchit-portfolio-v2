@@ -150,7 +150,7 @@ function ProjectProp({ color }) {
   );
 }
 
-export default function HeroScene({ primaryColor = '#2563EB', secondaryColor = '#38BDF8', name = 'Ruchit' }) {
+export default function HeroScene({ primaryColor = '#285D82', secondaryColor = '#A85F2D', name = 'Ruchit' }) {
   return (
     <div className="hero-scene relative w-full aspect-square max-w-md mx-auto">
       <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 5.8], fov: 42 }} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }} aria-hidden="true">
